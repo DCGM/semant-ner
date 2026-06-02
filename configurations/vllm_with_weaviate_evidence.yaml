@@ -1,0 +1,50 @@
+# semant-ne configuration for vLLM with Weaviate evidence writes
+#
+# Prerequisites:
+#   1. vLLM running:
+#      vllm serve google/gemma-4-E2B-it \
+#        --max-model-len 24000 \
+#        --reasoning-parser gemma4 \
+#        --port 26001
+#
+#   2. Weaviate running locally:
+#      docker run -d -p 8080:8080 cr.weaviate.io/semitechnologies/weaviate:latest
+#
+#   3. Collections initialised:
+#      semant-ne init-weaviate --url http://localhost:8080
+
+llm:
+  base_url: "http://localhost:26001/v1"
+  api_key: "token-abc123"           # any non-empty string for vLLM
+  text_model: "google/gemma-4-E2B-it"
+  max_tokens_per_request: 4096
+  thinking_budget_tokens: null
+  include_page_image: false
+  max_blocks_per_batch: 30
+
+merging:
+  mode: "python_conservative"
+  final_consolidation: false
+  python_merge_threshold: 0.92
+
+weaviate:
+  url: "http://localhost:8080"
+  api_key: null
+  entity_record_collection: "EntityRecord"
+  evidence_collection: "EntityDocumentEvidence"
+
+resolution:
+  auto_link_threshold: 0.92
+  review_threshold: 0.75
+  min_margin_for_auto_link: 0.08
+  use_llm_resolver: true
+  max_candidates: 5
+
+updates:
+  update_weaviate: "evidence"        # write EntityDocumentEvidence only
+  write_entity_document_evidence: true
+  direct_update_entity_record: false
+
+language_hints:
+  - "cs"
+  - "de"

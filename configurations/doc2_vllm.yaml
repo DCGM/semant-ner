@@ -1,0 +1,22 @@
+# semant-ne configuration for document_2 (Czech historical newspaper, 1940s)
+# vLLM: google/gemma-4-E2B-it on port 26001, max_model_len=24000
+
+llm:
+  base_url: "http://localhost:26001/v1"
+  api_key: "token-abc123"
+  text_model: "google/gemma-4-E2B-it"
+  max_tokens_per_request: 4096
+  thinking_budget_tokens: null
+  include_page_image: false
+  max_blocks_per_batch: 30      # pages with more blocks are split
+
+merging:
+  mode: "python_conservative"
+  final_consolidation: false
+  python_merge_threshold: 0.92
+
+updates:
+  update_weaviate: "none"
+
+language_hints:
+  - "cs"

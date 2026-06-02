@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='utf-8'?>
+<PcGts xmlns="http://schema.primaresearch.org/PAGE/gts/pagecontent/2019-07-15"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://schema.primaresearch.org/PAGE/gts/pagecontent/2019-07-15/pagecontent.xsd">
+  <Metadata>
+    <Creator>TestFixture</Creator>
+    <Created>2026-01-01T00:00:00+00:00</Created>
+  </Metadata>
+  <Page imageFilename="test_page.jpg" imageWidth="2480" imageHeight="3508">
+    <ReadingOrder>
+      <OrderedGroup id="g0">
+        <RegionRefIndexed index="0" regionRef="r1"/>
+        <RegionRefIndexed index="1" regionRef="r2"/>
+      </OrderedGroup>
+    </ReadingOrder>
+    <TextRegion id="r1">
+      <Coords points="10,10 800,10 800,200 10,200"/>
+      <TextLine id="l1" index="0">
+        <Coords points="10,10 800,10 800,50 10,50"/>
+        <Baseline points="10,45 800,45"/>
+        <TextEquiv conf="0.990">
+          <Unicode>Hello World from PAGE XML.</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="l2" index="1">
+        <Coords points="10,55 780,55 780,95 10,95"/>
+        <Baseline points="10,90 780,90"/>
+        <TextEquiv conf="0.980">
+          <Unicode>Second line of the first region.</Unicode>
+        </TextEquiv>
+      </TextLine>
+    </TextRegion>
+    <TextRegion id="r2">
+      <Coords points="10,220 750,220 750,350 10,350"/>
+      <TextLine id="l3" index="0">
+        <Coords points="10,220 750,220 750,260 10,260"/>
+        <Baseline points="10,255 750,255"/>
+        <TextEquiv conf="0.970">
+          <Unicode>Third line in second region.</Unicode>
+        </TextEquiv>
+      </TextLine>
+    </TextRegion>
+  </Page>
+</PcGts>

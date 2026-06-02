@@ -1,0 +1,20 @@
+# semant-ne — minimal defaults
+# Suitable for testing on a local Ollama instance.
+# No Weaviate integration.
+
+llm:
+  base_url: "http://localhost:11434/v1"
+  api_key: "ollama"
+  text_model: "qwen3:14b"
+  max_tokens_per_request: 4096
+  max_blocks_per_batch: 40
+
+merging:
+  mode: "python_conservative"
+  final_consolidation: false
+  python_merge_threshold: 0.92
+
+updates:
+  update_weaviate: "none"
+
+language_hints: []

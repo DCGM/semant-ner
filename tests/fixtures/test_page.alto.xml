@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v3#"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v3# http://www.loc.gov/standards/alto/v3/alto.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+  </Description>
+  <Layout>
+    <Page WIDTH="2480" HEIGHT="3508" ID="P1" PHYSICAL_IMG_NR="test_alto.jpg">
+      <PrintSpace>
+        <TextBlock ID="TB1" HPOS="10" VPOS="10" WIDTH="790" HEIGHT="200">
+          <TextLine ID="TL1" HPOS="10" VPOS="10" WIDTH="790" HEIGHT="40">
+            <String ID="S1" HPOS="10" VPOS="10" WIDTH="120" HEIGHT="35" CONTENT="Hello" WC="0.99"/>
+            <SP/>
+            <String ID="S2" HPOS="140" VPOS="10" WIDTH="120" HEIGHT="35" CONTENT="World" WC="0.98"/>
+            <SP/>
+            <String ID="S3" HPOS="270" VPOS="10" WIDTH="200" HEIGHT="35" CONTENT="from" WC="0.97"/>
+            <SP/>
+            <String ID="S4" HPOS="480" VPOS="10" WIDTH="120" HEIGHT="35" CONTENT="ALTO." WC="0.99"/>
+          </TextLine>
+          <TextLine ID="TL2" HPOS="10" VPOS="55" WIDTH="760" HEIGHT="40">
+            <String ID="S5" HPOS="10" VPOS="55" WIDTH="120" HEIGHT="35" CONTENT="Second" WC="0.95"/>
+            <SP/>
+            <String ID="S6" HPOS="140" VPOS="55" WIDTH="60" HEIGHT="35" CONTENT="line." WC="0.96"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="TB2" HPOS="10" VPOS="220" WIDTH="740" HEIGHT="130">
+          <TextLine ID="TL3" HPOS="10" VPOS="220" WIDTH="740" HEIGHT="40">
+            <String ID="S7" HPOS="10" VPOS="220" WIDTH="100" HEIGHT="35" CONTENT="Third" WC="0.94"/>
+            <SP/>
+            <String ID="S8" HPOS="120" VPOS="220" WIDTH="60" HEIGHT="35" CONTENT="block." WC="0.93"/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

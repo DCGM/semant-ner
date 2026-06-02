@@ -1,0 +1,65 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "semant-ne"
+version = "0.1.0"
+description = "Named entity extraction and resolution from digitized documents"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+  "pydantic>=2",
+  "typer",
+  "rich",
+  "lxml",
+  "pillow",
+  "httpx",
+  "tenacity",
+  "openai",
+  "rapidfuzz",
+  "python-dateutil",
+  "sqlite-utils",
+  "pyyaml",
+]
+
+[project.optional-dependencies]
+weaviate = [
+  "weaviate-client",
+]
+authority = [
+  "pymarc",
+]
+vision = [
+  "opencv-python",
+]
+dev = [
+  "pytest",
+  "pytest-cov",
+  "ruff",
+  "mypy",
+]
+
+[project.scripts]
+semant-ne = "semant_ne.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["semant_ne"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"

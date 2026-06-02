@@ -1,0 +1,56 @@
+# semant-ne — full direct Weaviate update mode
+#
+# Uses the LLM both for extraction AND as a resolver for ambiguous entities.
+# Directly updates EntityRecord objects (adds aliases, appends evidence).
+# This is the "production" setting.
+#
+# Prerequisites:
+#   Entity records must already exist in Weaviate (created by your ingest pipeline).
+#   semant-ne init-weaviate only creates the empty collections; it does NOT seed records.
+
+llm:
+  base_url: "http://localhost:26001/v1"
+  api_key: "token-abc123"
+  text_model: "google/gemma-4-E2B-it"
+  max_tokens_per_request: 4096
+  thinking_budget_tokens: null
+  include_page_image: false
+  max_blocks_per_batch: 30
+
+merging:
+  mode: "python_conservative"
+  final_consolidation: false          # set true for more aggressive dedup
+  python_merge_threshold: 0.92
+
+weaviate:
+  url: "http://localhost:8080"
+  api_key: null
+  entity_record_collection: "EntityRecord"
+  evidence_collection: "EntityDocumentEvidence"
+
+resolution:
+  auto_link_threshold: 0.92
+  review_threshold: 0.75
+  min_margin_for_auto_link: 0.08
+  use_llm_resolver: true
+  max_candidates: 5
+
+updates:
+  update_weaviate: "direct"           # full: evidence + EntityRecord updates
+  write_entity_document_evidence: true
+  direct_update_entity_record: true
+
+  # safe direct-write policy
+  add_aliases: true
+  add_language_labels: true
+  add_external_ids: false
+  add_facts: false
+  fill_empty_short_description: true
+  overwrite_short_description: false
+  append_markdown_evidence: true
+  regenerate_markdown_text: false
+  tolerate_parallel_update_loss: true
+
+language_hints:
+  - "cs"
+  - "de"

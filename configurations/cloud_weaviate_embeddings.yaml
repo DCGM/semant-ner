@@ -1,0 +1,54 @@
+# Cloud Weaviate with Snowflake Arctic embeddings + vLLM extraction
+# Uses:
+#   - Weaviate Cloud Service (eu-central-1) with text2vec_weaviate embeddings
+#   - Hybrid (BM25 + vector) entity search during resolution
+#   - Evidence writes to EntityDocumentEvidence collection
+#   - Direct EntityRecord updates (aliases, short_description, markdown_text)
+
+llm:
+  base_url: "http://localhost:26001/v1"
+  api_key: "token-abc123"
+  text_model: "google/gemma-4-E2B-it"
+  max_tokens_per_request: 4096
+  thinking_budget_tokens: null
+  include_page_image: false
+  max_blocks_per_batch: 30
+
+merging:
+  mode: "python_conservative"
+  final_consolidation: false
+  python_merge_threshold: 0.92
+
+blocks:
+  target_chars: 1200
+  max_chars: 2500
+  overlap_chars: 150
+
+weaviate:
+  url: "https://bz1gxrtqbkcmbjptuwyg.c0.eu-central-1.aws.weaviate.cloud"
+  grpc_host: "grpc-bz1gxrtqbkcmbjptuwyg.c0.eu-central-1.aws.weaviate.cloud"
+  api_key: "bHcrbTZWaEV3MVE1N2RxWl8vUTZiWmxyN1pjT0pxRHdpbHJ2aHFQVWFiNXR2UGZmN2gvYytJQjh1dVRjPV92MjAw"
+  # Multilingual embedding model – supports both English and Czech
+  embeddings_model: "Snowflake/snowflake-arctic-embed-l-v2.0"
+  entity_record_collection: "EntityRecord"
+  evidence_collection: "EntityDocumentEvidence"
+
+resolution:
+  auto_link_threshold: 0.92
+  review_threshold: 0.75
+  min_margin_for_auto_link: 0.08
+  use_llm_resolver: false    # no cross-doc entity DB yet; skip LLM resolver
+  max_candidates: 5
+  use_hybrid_search: true    # enable BM25 + vector hybrid search
+  hybrid_alpha: 0.5          # balanced: 0=BM25 only, 1=vector only
+
+updates:
+  update_weaviate: "direct"            # create EntityRecords + write evidence
+  write_entity_document_evidence: true
+  create_new_entity_records: true      # seed EntityRecord for each new entity
+  direct_update_entity_record: true    # update existing records on re-runs
+  add_aliases: true
+  fill_empty_short_description: true
+  overwrite_short_description: false
+  append_markdown_evidence: true
+  tolerate_parallel_update_loss: true
